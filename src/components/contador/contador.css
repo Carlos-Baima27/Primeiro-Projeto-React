@@ -1,0 +1,11 @@
+.contador {
+  border: solid 1px #000;
+  padding: 20px;
+  width: 100px;
+  text-align: center;
+}
+
+.contador-num {
+  font-size: 48px;
+  font-weight: bold;
+}

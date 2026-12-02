@@ -2,6 +2,7 @@ import "./App.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { StatsCard } from "./components/stats-card";
+import { Contador } from "./components/contador";
 
 type StatsItem = {
   title: string;
@@ -41,6 +42,8 @@ export default function App() {
   return (
     <div>
       <Header />
+
+      <Contador />
 
       <div className="cards">
         {stats.map((item) => (
