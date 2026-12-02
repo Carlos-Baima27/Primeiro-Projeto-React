@@ -2,7 +2,7 @@ import "./App.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { StatsCard } from "./components/stats-card";
-import { Contador } from "./components/contador";
+import { useState } from "react";
 
 type StatsItem = {
   title: string;
@@ -12,6 +12,8 @@ type StatsItem = {
 };
 
 export default function App() {
+  const [showLastMonth, setShowLastMonth] = useState<boolean>(true);
+
   const stats: StatsItem[] = [
     {
       title: "Vendas do mês",
@@ -38,12 +40,17 @@ export default function App() {
       isPositive: true,
     },
   ];
+  function handleLastMonth() {
+    setShowLastMonth(!showLastMonth);
+  }
 
   return (
     <div>
       <Header />
 
-      <Contador />
+      <button onClick={handleLastMonth}>
+        {showLastMonth ? "Ocultar este mês" : "Mostrar este mês"}
+      </button>
 
       <div className="cards">
         {stats.map((item) => (
@@ -53,6 +60,7 @@ export default function App() {
             mainValue={item.mainValue}
             comparisonPercent={item.comparisonPercent}
             isPositive={item.isPositive}
+            show={showLastMonth}
           />
         ))}
       </div>
