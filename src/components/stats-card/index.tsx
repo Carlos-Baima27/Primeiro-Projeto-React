@@ -17,7 +17,7 @@ export const StatsCard = ({
 }: StatsCardProps) => (
   <SpecialCard
     title={title}
-    mainValue={mainValue}
+    value={mainValue}
     percentage={comparisonPercent}
     isPositive={isPositive}
     show={show}
