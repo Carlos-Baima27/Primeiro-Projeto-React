@@ -4,6 +4,7 @@ import { Footer } from "./components/footer";
 import { StatsCard } from "./components/stats-card";
 import { useState } from "react";
 import { Input } from "./components/input";
+import { Lista } from "./components/lista";
 
 type StatsItem = {
   title: string;
@@ -50,14 +51,7 @@ export default function App() {
     <div>
       <Header />
 
-      <Input
-        type="text"
-        value={nameInput}
-        onChange={(e) => setNameInput(e.target.value)}
-      />
-      <div>
-        <p>Olá, {nameInput}</p>
-      </div>
+      <Lista />
 
       <button onClick={handleLastMonth}>
         {showLastMonth ? "Ocultar este mês" : "Mostrar este mês"}
