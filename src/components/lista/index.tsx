@@ -11,6 +11,14 @@ export function Lista() {
     }
   }
 
+  function deleteItem(indexParaExcluir: number) {
+    const clone = [...ingredientes];
+
+    clone.splice(indexParaExcluir, 1);
+
+    setIngredientes(clone);
+  }
+
   return (
     <div>
       <input
@@ -23,7 +31,13 @@ export function Lista() {
       <h2>Lista de Ingredientes</h2>
       <ul>
         {ingredientes.map((ingrediente, index) => (
-          <li key={index}>{ingrediente}</li>
+          <li key={index}>
+            {ingrediente}
+
+            <button type="button" onClick={() => deleteItem(index)}>
+              Excluir
+            </button>
+          </li>
         ))}
       </ul>
     </div>
