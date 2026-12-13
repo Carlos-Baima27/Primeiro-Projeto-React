@@ -2,8 +2,9 @@ import "./App.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { StatsCard } from "./components/stats-card";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Lista } from "./components/lista";
+import { FraseDoDia } from "./components/frase-do-dia";
 
 type StatsItem = {
   title: string;
@@ -48,6 +49,7 @@ export default function App() {
   return (
     <div>
       <Header />
+      <FraseDoDia />
 
       <Lista />
 

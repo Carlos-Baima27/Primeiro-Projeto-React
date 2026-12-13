@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export function Lista() {
   const [ingredientes, setIngredientes] = useState<string[]>([]);
@@ -18,6 +18,10 @@ export function Lista() {
 
     setIngredientes(clone);
   }
+
+  useEffect(() => {
+    console.log("RODANDO na Lista");
+  }, [ingredientes]);
 
   return (
     <div>
