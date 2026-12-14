@@ -5,6 +5,7 @@ import { StatsCard } from "./components/stats-card";
 import { Lista } from "./components/lista";
 import { FraseDoDia } from "./components/frase-do-dia";
 import { useState } from "react";
+import { Relogio } from "./components/relogio";
 
 type StatsItem = {
   title: string;
@@ -14,7 +15,7 @@ type StatsItem = {
 };
 
 export default function App() {
-  const [showLastMonth, setShowLastMonth] = useState<boolean>(true);
+  const [show, setShow] = useState<boolean>(true);
 
   const stats: StatsItem[] = [
     {
@@ -43,18 +44,25 @@ export default function App() {
     },
   ];
   function handleLastMonth() {
-    setShowLastMonth(!showLastMonth);
+    setShow(!show);
   }
 
   return (
     <div>
       <Header />
+
+      {show && <Relogio />}
+      <button onClick={() => setShow(!show)}>
+        {show ? "Ocultar relógio" : "Mostrar relógio"}
+      </button>
+
+      <hr />
       <FraseDoDia />
 
       <Lista />
 
       <button onClick={handleLastMonth}>
-        {showLastMonth ? "Ocultar este mês" : "Mostrar este mês"}
+        {show ? "Ocultar este mês" : "Mostrar este mês"}
       </button>
 
       <div className="cards">
@@ -65,7 +73,7 @@ export default function App() {
             mainValue={item.mainValue}
             comparisonPercent={item.comparisonPercent}
             isPositive={item.isPositive}
-            show={showLastMonth}
+            show={show}
           />
         ))}
       </div>
