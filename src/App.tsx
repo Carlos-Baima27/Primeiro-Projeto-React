@@ -2,9 +2,9 @@ import "./App.css";
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 import { StatsCard } from "./components/stats-card";
-import { useEffect, useState } from "react";
 import { Lista } from "./components/lista";
 import { FraseDoDia } from "./components/frase-do-dia";
+import { useState } from "react";
 
 type StatsItem = {
   title: string;
